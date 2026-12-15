@@ -1,6 +1,7 @@
 from models import Users
 from router.auth import authenticate_user, create_access_token
 from datetime import timedelta
+from fastapi import status
 
 
 def test_create_user(client, db_session):
@@ -17,7 +18,7 @@ def test_create_user(client, db_session):
         },
     )
 
-    assert response.status_code == 201
+    assert response.status_code == status.HTTP_201_CREATED
     assert response.json()["message"] == "User created successfully"
 
     user = db_session.query(Users).filter(Users.username == "testuser").first()
@@ -65,7 +66,7 @@ def test_login_returns_access_token(client, db_session):
         data={"username": "login2", "password": "secret"},
     )
 
-    assert response.status_code == 200
+    assert response.status_code == status.HTTP_200_OK
     assert "access_token" in response.json()
 
 
