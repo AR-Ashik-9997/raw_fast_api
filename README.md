@@ -185,6 +185,12 @@ user's ID.
 
 ## Development
 
+Run the pytest suite:
+
+```powershell
+pytest
+```
+
 Install the pre-commit hooks:
 
 ```powershell
@@ -195,7 +201,7 @@ pre-commit run --all-files
 The configured hooks check trailing whitespace, file endings, YAML syntax,
 large files, Ruff lint rules, and Ruff formatting.
 
-Run tests when test files are added:
+Run tests:
 
 ```powershell
 pytest
